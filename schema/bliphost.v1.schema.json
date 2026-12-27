@@ -1,0 +1,375 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Blip-Host/bliphost-manifest/main/schema/bliphost.v1.schema.json",
+  "title": "Blip Host Repository Manifest (bliphost.toml v1)",
+  "description": "Open manifest for deploying Discord bots from a GitHub repository on Blip Host.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "description": "Manifest schema version. Must be 1."
+    },
+    "bot": {
+      "type": "object",
+      "description": "Bot display metadata, runtime, commands, and slot settings.",
+      "additionalProperties": false,
+      "properties": {
+        "name": { "$ref": "#/$defs/bot_name" },
+        "description": { "$ref": "#/$defs/bot_description" },
+        "runtime": { "$ref": "#/$defs/runtime" },
+        "node_version": { "$ref": "#/$defs/node_version" },
+        "python_version": { "$ref": "#/$defs/python_version" },
+        "root_dir": { "$ref": "#/$defs/root_dir" },
+        "build_command": { "$ref": "#/$defs/build_command" },
+        "start_command": { "$ref": "#/$defs/start_command" },
+        "before_start_command": { "$ref": "#/$defs/before_start_command" },
+        "token_env": { "$ref": "#/$defs/token_env" },
+        "shared_compatible": { "$ref": "#/$defs/shared_compatible" },
+        "slot": { "$ref": "#/$defs/slot" },
+        "allow_app_edits": { "$ref": "#/$defs/allow_app_edits" },
+        "enable_redis": { "$ref": "#/$defs/enable_redis" },
+        "referral_code": { "$ref": "#/$defs/referral_code" }
+      }
+    },
+    "discord": {
+      "type": "object",
+      "description": "Discord Privileged Gateway Intents, invite permissions, and HTTP Interactions settings.",
+      "additionalProperties": false,
+      "properties": {
+        "required_intents": { "$ref": "#/$defs/required_intents" },
+        "invite_permissions": { "$ref": "#/$defs/invite_permissions" },
+        "http_interactions": { "$ref": "#/$defs/http_interactions" },
+        "interactions_path": { "$ref": "#/$defs/interactions_path" }
+      }
+    },
+    "web": {
+      "type": "object",
+      "description": "Optional public HTTPS web port settings.",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "default": false,
+          "description": "Expose an HTTPS web port for dashboards, webhooks, or HTTP Interactions."
+        },
+        "port": {
+          "type": "integer",
+          "minimum": 1024,
+          "maximum": 65535,
+          "default": 3000,
+          "description": "Internal HTTP port the process binds to."
+        }
+      }
+    },
+    "database": {
+      "$ref": "#/$defs/database_entry",
+      "description": "Single managed database shorthand (equivalent to a one-item [[databases]] list)."
+    },
+    "databases": {
+      "type": "array",
+      "maxItems": 2,
+      "description": "Up to two managed databases offered for one-click provisioning during setup.",
+      "items": { "$ref": "#/$defs/database_entry" }
+    },
+    "env": {
+      "type": "array",
+      "maxItems": 30,
+      "description": "Up to 30 typed environment variables rendered in the Blip Host setup form.",
+      "items": { "$ref": "#/$defs/env_entry" }
+    },
+    "name": { "$ref": "#/$defs/bot_name" },
+    "description": { "$ref": "#/$defs/bot_description" },
+    "runtime": { "$ref": "#/$defs/runtime" },
+    "node_version": { "$ref": "#/$defs/node_version" },
+    "python_version": { "$ref": "#/$defs/python_version" },
+    "root_dir": { "$ref": "#/$defs/root_dir" },
+    "build_command": { "$ref": "#/$defs/build_command" },
+    "start_command": { "$ref": "#/$defs/start_command" },
+    "before_start_command": { "$ref": "#/$defs/before_start_command" },
+    "token_env": { "$ref": "#/$defs/token_env" },
+    "shared_compatible": { "$ref": "#/$defs/shared_compatible" },
+    "slot": { "$ref": "#/$defs/slot" },
+    "allow_app_edits": { "$ref": "#/$defs/allow_app_edits" },
+    "enable_redis": { "$ref": "#/$defs/enable_redis" },
+    "referral_code": { "$ref": "#/$defs/referral_code" },
+    "required_intents": { "$ref": "#/$defs/required_intents" },
+    "invite_permissions": { "$ref": "#/$defs/invite_permissions" },
+    "http_interactions": { "$ref": "#/$defs/http_interactions" },
+    "interactions_path": { "$ref": "#/$defs/interactions_path" },
+    "web_enabled": {
+      "type": "boolean",
+      "default": false,
+      "description": "Top-level shorthand for [web].enabled."
+    },
+    "web_port": {
+      "type": "integer",
+      "minimum": 1024,
+      "maximum": 65535,
+      "default": 3000,
+      "description": "Top-level shorthand for [web].port."
+    }
+  },
+  "$defs": {
+    "env_name": {
+      "type": "string",
+      "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,127}$"
+    },
+    "bot_name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100,
+      "description": "Display name shown on the deploy page and pre-filled as the bot name."
+    },
+    "bot_description": {
+      "type": "string",
+      "maxLength": 300,
+      "description": "Short description shown on the deploy page."
+    },
+    "runtime": {
+      "type": "string",
+      "enum": ["node", "bun", "python", "go"],
+      "description": "Optional runtime override; omit to auto-detect from repository files."
+    },
+    "node_version": {
+      "description": "Supported Node.js major version.",
+      "oneOf": [
+        { "type": "string", "enum": ["18", "20", "22", "24"] },
+        { "type": "integer", "enum": [18, 20, 22, 24] }
+      ]
+    },
+    "python_version": {
+      "type": "string",
+      "enum": ["3.11", "3.12", "3.13", "3.14"],
+      "description": "Supported Python version."
+    },
+    "root_dir": {
+      "type": "string",
+      "maxLength": 255,
+      "description": "Relative subdirectory inside a monorepo containing the bot source."
+    },
+    "build_command": {
+      "type": "string",
+      "maxLength": 1000,
+      "description": "Custom build command executed after installing dependencies."
+    },
+    "start_command": {
+      "type": "string",
+      "maxLength": 255,
+      "description": "Start command override."
+    },
+    "before_start_command": {
+      "type": "string",
+      "maxLength": 255,
+      "description": "Pre-start command executed before bot startup (direct arguments only; no shell operators)."
+    },
+    "token_env": {
+      "$ref": "#/$defs/env_name",
+      "default": "DISCORD_TOKEN",
+      "description": "Environment variable name where Blip Host injects the bot token from the Token Vault."
+    },
+    "shared_compatible": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether the bot can run on shared slots. Set false if a dedicated slot is required."
+    },
+    "slot": {
+      "type": "string",
+      "enum": ["shared", "dedicated"],
+      "description": "Slot tier preference; 'dedicated' sets shared_compatible = false."
+    },
+    "allow_app_edits": {
+      "type": "boolean",
+      "default": false,
+      "description": "Allow persistent file edits under /app."
+    },
+    "enable_redis": {
+      "type": "boolean",
+      "default": false,
+      "description": "Enable a dedicated local Redis sidecar (forces dedicated slot)."
+    },
+    "referral_code": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{2,40}$",
+      "description": "Optional Blip Host referral link code credited on /deploy?repo=... visits."
+    },
+    "required_intents": {
+      "description": "Discord Privileged Gateway Intents required by the bot.",
+      "oneOf": [
+        {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "message_content",
+              "guild_members",
+              "server_members",
+              "members",
+              "guild_presences",
+              "presence",
+              "presences"
+            ]
+          }
+        },
+        {
+          "type": "integer",
+          "minimum": 0
+        }
+      ]
+    },
+    "invite_permissions": {
+      "description": "Discord invite permissions bitmask or list of permission names.",
+      "oneOf": [
+        {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "create_instant_invite",
+              "kick_members",
+              "ban_members",
+              "administrator",
+              "manage_channels",
+              "manage_guild",
+              "add_reactions",
+              "view_audit_log",
+              "priority_speaker",
+              "stream",
+              "view_channel",
+              "send_messages",
+              "send_tts_messages",
+              "manage_messages",
+              "embed_links",
+              "attach_files",
+              "read_message_history",
+              "mention_everyone",
+              "use_external_emojis",
+              "view_guild_insights",
+              "connect",
+              "speak",
+              "mute_members",
+              "deafen_members",
+              "move_members",
+              "use_vad",
+              "change_nickname",
+              "manage_nicknames",
+              "manage_roles",
+              "manage_webhooks",
+              "manage_guild_expressions",
+              "use_application_commands",
+              "request_to_speak",
+              "manage_events",
+              "manage_threads",
+              "create_public_threads",
+              "create_private_threads",
+              "use_external_stickers",
+              "send_messages_in_threads",
+              "use_embedded_activities",
+              "moderate_members",
+              "send_voice_messages",
+              "send_polls"
+            ]
+          }
+        },
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "type": "string",
+          "pattern": "^[0-9]+$"
+        }
+      ]
+    },
+    "http_interactions": {
+      "type": "boolean",
+      "default": false,
+      "description": "Set true for HTTP Interactions bots instead of a Gateway bot."
+    },
+    "interactions_path": {
+      "type": "string",
+      "pattern": "^/[^\\s?]*$",
+      "maxLength": 128,
+      "default": "/interactions",
+      "description": "Endpoint path for HTTP Interactions requests."
+    },
+    "database_entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["engine"],
+      "properties": {
+        "engine": {
+          "type": "string",
+          "enum": ["postgres", "mongodb"],
+          "description": "Managed database engine."
+        },
+        "env": {
+          "$ref": "#/$defs/env_name",
+          "description": "Environment variable name receiving the database connection URI (defaults to DATABASE_URL or MONGODB_URI)."
+        },
+        "required": {
+          "type": "boolean",
+          "default": true,
+          "description": "Whether the database is required for the bot to operate."
+        }
+      }
+    },
+    "env_entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key"],
+      "properties": {
+        "key": {
+          "$ref": "#/$defs/env_name",
+          "description": "Environment variable name (must not declare the Discord bot token)."
+        },
+        "label": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Display label shown in the setup form."
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "string",
+            "secret",
+            "number",
+            "boolean",
+            "discord_guild",
+            "discord_channel",
+            "discord_role",
+            "discord_user"
+          ],
+          "default": "string",
+          "description": "Input type; discord_* types render live Discord pickers in Blip Host."
+        },
+        "required": {
+          "type": "boolean",
+          "default": false,
+          "description": "Whether a value is required during setup."
+        },
+        "hint": {
+          "type": "string",
+          "maxLength": 240,
+          "description": "Helper text shown below the input."
+        },
+        "placeholder": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Placeholder example text."
+        },
+        "default": {
+          "description": "Default value (ignored for type = 'secret').",
+          "oneOf": [
+            { "type": "string", "maxLength": 512 },
+            { "type": "number" },
+            { "type": "boolean" }
+          ]
+        }
+      }
+    }
+  }
+}

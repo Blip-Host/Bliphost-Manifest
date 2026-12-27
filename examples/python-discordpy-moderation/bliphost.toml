@@ -1,0 +1,53 @@
+#:schema https://raw.githubusercontent.com/Blip-Host/bliphost-manifest/main/schema/bliphost.v1.schema.json
+
+schema_version = 1
+
+[bot]
+name = "Sentinel Mod"
+description = "Moderation, warning history, and raid alerts written in Python."
+runtime = "python"
+python_version = "3.13"
+start_command = "python bot.py"
+token_env = "BOT_TOKEN"
+shared_compatible = true
+
+[discord]
+required_intents = ["message_content", "guild_members"]
+invite_permissions = [
+  "view_channel",
+  "send_messages",
+  "embed_links",
+  "manage_messages",
+  "kick_members",
+  "ban_members",
+  "moderate_members",
+]
+
+[[databases]]
+engine = "mongodb"
+env = "MONGODB_URI"
+required = true
+
+[[env]]
+key = "PRIMARY_GUILD_ID"
+label = "Primary Discord server"
+type = "discord_guild"
+required = true
+
+[[env]]
+key = "MOD_LOG_CHANNEL_ID"
+label = "Moderation log channel"
+type = "discord_channel"
+required = true
+
+[[env]]
+key = "MODERATOR_ROLE_ID"
+label = "Moderator role"
+type = "discord_role"
+required = true
+
+[[env]]
+key = "MAX_WARNINGS"
+label = "Warnings before timeout"
+type = "number"
+default = 3

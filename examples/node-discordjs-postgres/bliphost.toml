@@ -1,0 +1,50 @@
+#:schema https://raw.githubusercontent.com/Blip-Host/bliphost-manifest/main/schema/bliphost.v1.schema.json
+
+schema_version = 1
+
+[bot]
+name = "Community Helper"
+description = "Welcome messages, auto-roles, and ticket logging backed by PostgreSQL."
+runtime = "node"
+node_version = "24"
+build_command = "npm run build"
+before_start_command = "npx prisma migrate deploy"
+start_command = "node dist/index.js"
+token_env = "DISCORD_TOKEN"
+shared_compatible = true
+
+[discord]
+required_intents = ["message_content", "guild_members"]
+invite_permissions = [
+  "view_channel",
+  "send_messages",
+  "embed_links",
+  "manage_roles",
+  "manage_threads",
+]
+
+[[databases]]
+engine = "postgres"
+env = "DATABASE_URL"
+required = true
+
+[[env]]
+key = "WELCOME_CHANNEL_ID"
+label = "Welcome channel"
+type = "discord_channel"
+required = true
+hint = "Channel where new members receive a welcome card."
+
+[[env]]
+key = "MEMBER_ROLE_ID"
+label = "Auto-assigned member role"
+type = "discord_role"
+required = false
+hint = "Optional role granted automatically when someone joins."
+
+[[env]]
+key = "WELCOME_PREFIX"
+label = "Command prefix"
+type = "string"
+default = "!"
+placeholder = "!"

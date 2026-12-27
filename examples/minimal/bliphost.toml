@@ -1,0 +1,8 @@
+#:schema https://raw.githubusercontent.com/Blip-Host/bliphost-manifest/main/schema/bliphost.v1.schema.json
+
+# Minimal 6-line flat manifest for a simple Discord bot.
+schema_version = 1
+name = "PingBot"
+runtime = "node"
+required_intents = ["message_content"]
+invite_permissions = ["view_channel", "send_messages", "embed_links"]
