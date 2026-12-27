@@ -303,12 +303,12 @@
       "properties": {
         "engine": {
           "type": "string",
-          "enum": ["postgres", "mongodb"],
+          "enum": ["postgres", "mongodb", "redis"],
           "description": "Managed database engine."
         },
         "env": {
           "$ref": "#/$defs/env_name",
-          "description": "Environment variable name receiving the database connection URI (defaults to DATABASE_URL or MONGODB_URI)."
+          "description": "Environment variable name receiving the database connection URI (defaults to DATABASE_URL, MONGODB_URI, or REDIS_URL)."
         },
         "required": {
           "type": "boolean",

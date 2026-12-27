@@ -131,8 +131,8 @@ Declare up to **2** managed databases. Users can check a single box during deplo
 
 | Key | Type | Default | Description |
 | --- | --- | --- | --- |
-| `engine` | `"postgres"` \| `"mongodb"` | *(required)* | Managed database engine. |
-| `env` | env var name | `"DATABASE_URL"` (Postgres) / `"MONGODB_URI"` (MongoDB) | Environment variable injected with the connection URI. |
+| `engine` | `"postgres"` \| `"mongodb"` \| `"redis"` | *(required)* | Managed database engine. |
+| `env` | env var name | `"DATABASE_URL"` (Postgres) / `"MONGODB_URI"` (MongoDB) / `"REDIS_URL"` (Redis) | Environment variable injected with the connection URI. |
 | `required` | boolean | `true` | Marks whether the database is required for the bot to function. |
 
 ### `[[env]]`
