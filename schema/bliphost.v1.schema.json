@@ -129,8 +129,8 @@
     },
     "runtime": {
       "type": "string",
-      "enum": ["node", "bun", "python", "go"],
-      "description": "Optional runtime override; omit to auto-detect from repository files."
+      "enum": ["node", "bun", "python", "go", "rattle", "blood"],
+      "description": "Optional runtime override; omit to auto-detect from repository files. 'blood' requires a dedicated slot."
     },
     "node_version": {
       "description": "Supported Node.js major version.",
@@ -172,7 +172,7 @@
     "shared_compatible": {
       "type": "boolean",
       "default": true,
-      "description": "Whether the bot can run on shared slots. Set false if a dedicated slot is required."
+      "description": "Whether the bot can run on shared slots. Set false if a dedicated slot is required (forced false for runtime = 'blood' or enable_redis = true)."
     },
     "slot": {
       "type": "string",

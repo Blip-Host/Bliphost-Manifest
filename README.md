@@ -2,13 +2,13 @@
 
 `bliphost.toml` is a lightweight, open repository manifest that lets any Discord bot author declare runtime settings, Discord Privileged Gateway Intents, invite permissions, managed databases, and typed environment fields right in the root of their GitHub repository.
 
-When a server owner opens your **Deploy on Blip Host** link (or deploys your repository through the Blip Host dashboard or MCP server), Blip Host reads `bliphost.toml` automatically and builds a tailored setup form with live intent checks, pre-calculated invite links, one-click PostgreSQL/MongoDB setup, and live `#channel` / `@role` / server pickers.
+When a server owner opens your **Deploy on Blip Host** link (or deploys your repository through the Blip Host dashboard or MCP server), Blip Host reads `bliphost.toml` automatically and builds a tailored setup form with live intent checks, pre-calculated invite links, one-click PostgreSQL, MongoDB, or Redis setup, and live `#channel` / `@role` / server pickers.
 
 > Full platform guide: **[bliphost.com/docs/bliphost-toml](https://bliphost.com/docs/bliphost-toml)**
 
 ## Quick Start
 
-Add a `bliphost.toml` file to the root of your repository (next to `package.json`, `requirements.txt`, or `go.mod`):
+Add a `bliphost.toml` file to the root of your repository (next to `package.json`, `requirements.txt`, `go.mod`, or `package.blood`):
 
 ```toml
 #:schema https://raw.githubusercontent.com/Blip-Host/bliphost-manifest/main/schema/bliphost.v1.schema.json
@@ -91,7 +91,7 @@ If you have a Blip Host referral code, set `referral_code = "your-code"` under `
 | --- | --- | --- | --- |
 | `name` | string (max 100) | repo name | Display name shown on the deploy page and pre-filled for the bot. |
 | `description` | string (max 300) | — | Short one-sentence summary shown on the deploy page. |
-| `runtime` | `"node"` \| `"bun"` \| `"python"` \| `"go"` | auto-detected | Override automatic runtime detection. |
+| `runtime` | `"node"` \| `"bun"` \| `"python"` \| `"go"` \| `"rattle"` \| `"blood"` | auto-detected | Override automatic runtime detection. `"blood"` requires a dedicated slot and forces `shared_compatible = false`. |
 | `node_version` | `"18"` \| `"20"` \| `"22"` \| `"24"` | platform default | Pin a supported Node.js major version (string or integer). |
 | `python_version` | `"3.11"` \| `"3.12"` \| `"3.13"` \| `"3.14"` | platform default | Pin a supported Python version. |
 | `root_dir` | string (max 255) | repo root | Subdirectory inside a monorepo containing the bot source. |
@@ -99,7 +99,7 @@ If you have a Blip Host referral code, set `referral_code = "your-code"` under `
 | `start_command` | string (max 255) | auto-detected | Start command override (e.g. `node dist/index.js`). |
 | `before_start_command` | string (max 255) | — | Pre-start step run before launch (such as database migrations). Executed directly with no shell operators (`&&`, `\|`, `;`, redirects). |
 | `token_env` | env var name | `"DISCORD_TOKEN"` | Environment variable where Blip Host injects the bot token from the Token Vault. Never declare the token inside `[[env]]`. |
-| `shared_compatible` | boolean | `true` | Set to `false` if the bot requires a dedicated slot (e.g. continuous audio transcoding or a local Redis sidecar). |
+| `shared_compatible` | boolean | `true` | Set to `false` if the bot requires a dedicated slot (e.g. continuous audio transcoding, `runtime = "blood"`, or a local Redis sidecar). |
 | `slot` | `"shared"` \| `"dedicated"` | `"shared"` | Alternative way to request a dedicated slot (`slot = "dedicated"` sets `shared_compatible = false`). |
 | `allow_app_edits` | boolean | `false` | Enables persistent edits under `/app` for bots that write config or state next to their code instead of `/data`. |
 | `enable_redis` | boolean | `false` | Requests a local Redis sidecar. Requires a dedicated slot and forces `shared_compatible = false`. |
